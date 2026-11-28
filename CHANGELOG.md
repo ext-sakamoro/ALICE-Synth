@@ -5,6 +5,8 @@ All notable changes to ALICE-Synth will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- `pyo3` を 0.22 から 0.30 に上げた (Python 3.9〜3.15、0.22 は 3.13 まで) binding の code は変えていない
+- CI: `python` job (runner の python3 で `python` feature の clippy と、拡張を debug で build して import する試験)
 - CI: `ci/**` の branch への送信でも CI を走らせる
 
 ### Fixed
@@ -13,6 +15,7 @@ All notable changes to ALICE-Synth will be documented in this file.
 - Licence: `MIT` → `LicenseRef-Proprietary`
 
 ### Added
+- 試験 `scripts/test_python_bindings.py`: 登録した名前の export、MIDI の周波数を 440 * 2**((n - 69) / 12) と、sin の近似を math.sin と、ADSR の区間長と水準、oscillator の周期と波形の形 (sine の直交、saw の一定の傾き、square の ±1 と半分ずつ、triangle の傾き)、synthesizer の note on / off を確かめる 13 本 (試験 0 本は失敗) `src/python.rs` の pyclass 4 型に `align_of <= 16` の compile 時 assert
 - `tests/analytic_oracle.rs` — closed-form oracles: oscillator harmonic amplitudes via an independent f64 DFT (saw 2/πn, square 4/πn odd, triangle 8/π²n² odd, sine −50 dB), Bhaskara `sin_approx` bound, equal temperament to 0.01 cent, ADSR linear ramps, one-pole low-pass |H(f)| and delay-line impulse response, score header timing + wire round trip
 - CI `test` job: clippy `-D warnings` + tests over the non-Python feature set + oracle step; `scripts/preflight.sh` regenerated
 

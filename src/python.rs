@@ -322,6 +322,14 @@ fn sin_approx(x: f32) -> f32 {
 // Module
 // ============================================================================
 
+// CPython allocates every object (and the pyclass contents inside it) on a 16-byte boundary; a pyclass
+// whose contents need a larger alignment is undefined behaviour (debug builds abort with a misaligned
+// pointer dereference, release builds run silently on a misaligned address). Hold such data in a Box.
+const _: () = assert!(core::mem::align_of::<PyAdsr>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyAdsrState>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyOscillator>() <= 16);
+const _: () = assert!(core::mem::align_of::<PySynthesizer>() <= 16);
+
 /// ALICE-Synth Python module
 #[pymodule]
 pub fn alice_synth(m: &Bound<'_, PyModule>) -> PyResult<()> {
